@@ -6,7 +6,7 @@
 #'@param t tiempo a evaluar (debe estar en las mismas unidades que están las tasas de la matriz generadora)
 #'@param alpha Vector de probabilidad inicial
 #'
-#'@return El número de transiciones aproximadas que transcurren en el intervalo de tiempo dado por parámetro y la matriz de ocupación (M^t)
+#'@return El número de transiciones aproximadas que transcurren en el intervalo de tiempo dado por parámetro y la aproximación de la matriz de ocupación (M^t)
 #'
 #'@export
 
@@ -23,13 +23,13 @@ matOcupacionCMTC <- function(matrizQ,t,alpha){
   while(valorEsperadoTiempo < t){
     #Mientras el valor esperado del tiempo sea menor al tiempo de observación aumente una transición
     contador <- contador + 1
-    #Actualizar el valor esperado del tiempo de forma recursiva 
+    #Actualizar el valor esperado del tiempo de forma recursiva
     valorEsperadoTiempo <- valorEsperadoTiempo +alpha%*%matrizMultiplicar%*%L
     matrizMultiplicar <- matrizMultiplicar%*%matrizP
   }
   #Devolver la cantidad de transiciones aproximadas que ocurren en ese intervalo de tiempo
   print(paste0(contador,"------",valorEsperadoTiempo))
-  
+
   matrizOcupacion <- diag(nrow(matrizQ)) + matrizP
   resultado <- matrizP
 

@@ -1,4 +1,4 @@
-<h1 align="center"> Repositorio - Tiempos Ocupación Cadena de Markov de Tiempo Continuo (CMTC) - Modelos Probabilísticos - Universidad de los Andes </h1>
+<h1 align="center"> Repositorio - Tiempos de Ocupación Cadena de Markov de Tiempo Continuo (CMTC) - Modelos Probabilísticos - Universidad de los Andes </h1>
 <h1 align="center"> Mauricio Ricardo Delgado </h1>
 <p align="left">
    <img src="https://img.shields.io/badge/STATUS-EN%20DESAROLLO-green">

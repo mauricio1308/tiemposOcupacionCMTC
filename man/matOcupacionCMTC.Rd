@@ -34,6 +34,9 @@ positivas. El ajuste no elimina el sesgo del horizonte aleatorio.
 está entre 100 y 10000. En los otros casos usa uniformización.
 Con horizonte cero siempre devuelve ceros. El método histórico admite
 hasta un millón como producto de la tasa máxima por t.
+Para matrices dispersas de Matrix, auto utiliza uniformización vectorial.
+embedded_corrected usa la recurrencia vectorial. Los métodos van_loan
+y embedded_original requieren matrices densas.
 }
 \examples{
 Q <- matrix(c(-1, 1, 1, -1), 2)

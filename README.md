@@ -46,9 +46,41 @@ estados y la tasa máxima de salida multiplicada por el horizonte está entre
 100 y 10000. En los demás casos usa uniformización escalada.
 
 Para instalar desde el archivo fuente, instala antes las dependencias
-`markovchain` y `expm`, y ejecuta en R
+`markovchain`, `Matrix` y `expm`, y ejecuta en R
 
 ```r
-install.packages("tiemposOcupacionCMTC_1.0.0.9000.tar.gz",
+install.packages("tiemposOcupacionCMTC_1.0.0.9001.tar.gz",
                  repos = NULL, type = "source")
 ```
+
+## Conteos, recompensas y variabilidad
+
+Para una matriz generadora por filas, las cinco funciones comparten los
+argumentos iniciales matrizQ, t y alpha. La unidad de t debe coincidir con las tasas.
+
+```r
+library(tiemposOcupacionCMTC)
+Q <- Matrix::sparseMatrix(i=c(1,1,2,2),j=c(1,2,1,2),x=c(-2,2,1,-1))
+a <- c(1,0)
+expectedTransitionCounts(Q, 3, a)
+expectedEntries(Q, 3, a, states=2)
+expectedReward(Q, 3, a, rewards=c(0,100), discount=0.01)
+discountedOccupationTime(Q, 3, a, discount=0.01)
+occupationVariance(Q, 3, a, states=2)
+```
+
+Los índices de R comienzan en 1. Si los estados del modelo se llaman 0, 1, ...,
+el estado 0 está en la posición 1. También se aceptan nombres de columna.
+Una entrada es un cruce desde el exterior del conjunto. La varianza incluye
+covarianzas entre los tiempos en sus estados. Las recompensas se expresan por
+unidad de tiempo y pueden ser negativas.
+
+Las matrices dispersas numéricas de Matrix se procesan mediante productos de
+vectores por matrices, sin crear matrices densas de tamaño n por n. Los conteos
+también son dispersos. Para el algoritmo histórico y Van Loan usa matrices densas.
+La serie vectorial admite un producto tasa-horizonte de hasta un millón. En
+la varianza se calcula un segundo momento centrado condicionado al número de
+eventos de Poisson. La unidad resultante es tiempo al cuadrado.
+
+El [estudio reproducible](inst/estudio/README.md) utiliza exclusivamente
+parámetros de un ejercicio con datos simulados.

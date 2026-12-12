@@ -1,6 +1,6 @@
 Package: tiemposOcupacionCMTC
 Title: Tiempos de Ocupación en Cadenas de Markov de Tiempo Continuo
-Version: 1.0.0.9000
+Version: 1.0.0.9001
 Authors@R:
   person("Mauricio Ricardo", "Delgado Quintero", email = "mr.delgado@uniandes.edu.co", 
   role = c("aut", "cre"))
@@ -12,6 +12,8 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Imports:
         markovchain,
-        expm
+        expm,
+        methods,
+        Matrix
 URL: https://github.com/mauricio1308/tiemposOcupacionCMTC
 BugReports: https://github.com/mauricio1308/tiemposOcupacionCMTC/issues

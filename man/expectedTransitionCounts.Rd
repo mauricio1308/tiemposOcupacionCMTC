@@ -20,7 +20,9 @@ occupationVariance(matrizQ, t, alpha, states)
 }
 \arguments{
 \item{matrizQ}{Generador por filas, matriz base o matriz dispersa numérica
-del paquete Matrix. El orden de filas y columnas debe coincidir.}
+del paquete Matrix u objeto \code{ctmc} de markovchain. Para objetos se respeta
+\code{byrow} y se usa el orden de \code{states} para alpha, rewards y los resultados.
+Los conteos se devuelven con origen por fila y destino por columna.}
 
 \item{t}{Horizonte finito no negativo.}
 

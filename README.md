@@ -49,7 +49,7 @@ Para instalar desde el archivo fuente, instala antes las dependencias
 `markovchain`, `Matrix` y `expm`, y ejecuta en R
 
 ```r
-install.packages("tiemposOcupacionCMTC_1.0.0.9001.tar.gz",
+install.packages("tiemposOcupacionCMTC_1.0.0.9002.tar.gz",
                  repos = NULL, type = "source")
 ```
 
@@ -84,3 +84,32 @@ eventos de Poisson. La unidad resultante es tiempo al cuadrado.
 
 El [estudio reproducible](inst/estudio/README.md) utiliza exclusivamente
 parámetros de un ejercicio con datos simulados.
+
+## Integración con markovchain
+
+Las seis funciones aceptan directamente objetos `ctmc`. Los métodos
+`embedded_original` y `embedded_corrected` usan
+`markovchain::generatorToTransitionMatrix()` para generadores densos.
+La ruta dispersa de `embedded_corrected` conserva el almacenamiento disperso.
+
+```r
+library(markovchain)
+library(tiemposOcupacionCMTC)
+
+estados <- c("operativo", "reparacion")
+Q <- matrix(c(-2, 2, 1, -1), 2, byrow = TRUE,
+            dimnames = list(estados, estados))
+cadena <- new("ctmc", states = estados, byrow = TRUE, generator = Q)
+a <- c(1, 0)
+
+matOcupacionCMTC(cadena, 3, a, method = "embedded_corrected")
+expectedTransitionCounts(cadena, 3, a)
+expectedEntries(cadena, 3, a, states = "reparacion")
+expectedReward(cadena, 3, a, rewards = c(100, -40))
+discountedOccupationTime(cadena, 3, a, discount = 0.05)
+occupationVariance(cadena, 3, a, states = "reparacion")
+```
+
+Si el objeto tiene `byrow = FALSE`, se transpone su generador internamente.
+Las entradas y salidas siguen el orden de `cadena@states`. En la matriz de
+conteos cada fila representa el origen y cada columna el destino.

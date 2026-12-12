@@ -1,6 +1,6 @@
 Package: tiemposOcupacionCMTC
 Title: Tiempos de Ocupación en Cadenas de Markov de Tiempo Continuo
-Version: 1.0.0.9001
+Version: 1.0.0.9002
 Authors@R:
   person("Mauricio Ricardo", "Delgado Quintero", email = "mr.delgado@uniandes.edu.co", 
   role = c("aut", "cre"))

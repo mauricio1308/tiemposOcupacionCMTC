@@ -7,7 +7,9 @@
 matOcupacionCMTC(matrizQ, t, alpha, method = "auto")
 }
 \arguments{
-\item{matrizQ}{Matriz generadora por filas.}
+\item{matrizQ}{Matriz generadora por filas, matriz dispersa de Matrix u objeto
+\code{ctmc} de markovchain. Para objetos se respeta \code{byrow} y se usa el orden
+de \code{states} tanto para alpha como para el resultado.}
 
 \item{t}{Horizonte finito no negativo, en las unidades de las tasas.}
 

@@ -1,6 +1,8 @@
 #' Tiempos esperados de ocupación de una CMTC finita
 #'
-#' @param matrizQ Matriz generadora por filas.
+#' @param matrizQ Matriz generadora por filas, matriz dispersa de Matrix u objeto
+#'   `ctmc` de markovchain. Para objetos se respeta `byrow` y se usa el orden
+#'   de `states` tanto para alpha como para el resultado.
 #' @param t Horizonte finito no negativo, en las unidades de las tasas.
 #' @param alpha Distribución inicial en el orden de los estados.
 #' @param method Método de cálculo. Por defecto se selecciona automáticamente.
@@ -42,15 +44,19 @@ matOcupacionCMTC <- function(matrizQ, t, alpha, method = "auto") {
   } else if (method %in% metodos[1:2]) {
     if (dispersa && method == "embedded_original")
       stop("El algoritmo original requiere una matriz densa.")
-    fuera <- Q
-    Matrix::diag(fuera) <- 0
     if (any(tasas == 0) || any(!is.finite(1/tasas)))
       stop("Use auto, uniformization o van_loan para tasas nulas o extremas.")
     if (method == "embedded_original" && q*t > 1e6) stop("Demasiados saltos potenciales. Use auto.")
     resultado <- if (method == "embedded_original") {
       .original(Q, t, alpha)
     } else {
-      P <- if (dispersa) Matrix::Diagonal(x=1/tasas) %*% fuera else fuera / tasas
+      P <- if (dispersa) {
+        fuera <- Q
+        Matrix::diag(fuera) <- 0
+        Matrix::Diagonal(x=1/tasas) %*% fuera
+      } else {
+        markovchain::generatorToTransitionMatrix(Q)
+      }
       .corregida(P, 1/tasas, t, alpha)
     }
   } else if (dispersa && method == "van_loan") {

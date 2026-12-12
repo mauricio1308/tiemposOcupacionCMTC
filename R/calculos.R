@@ -1,4 +1,13 @@
 .validar <- function(Q,t,alpha) {
+  if (methods::is(Q, "ctmc")) {
+    estados <- Q@states
+    G <- Q@generator
+    if (length(estados) != nrow(G) || anyNA(estados) || anyDuplicated(estados) ||
+        !setequal(estados, rownames(G)) || !setequal(estados, colnames(G)))
+      stop("Los nombres del generador deben coincidir con los estados.")
+    if (!Q@byrow) G <- t(G)
+    Q <- G[estados, estados, drop = FALSE]
+  }
   dispersa <- inherits(Q,"sparseMatrix")
   if (dispersa) {
     if (!inherits(Q,"dMatrix")) stop("Use una matriz dispersa numerica.")

@@ -1,7 +1,9 @@
 #' Conteos, recompensas y varianza en una CMTC finita
 #'
 #' @param matrizQ Generador por filas, matriz base o matriz dispersa numérica
-#'   del paquete Matrix. El orden de filas y columnas debe coincidir.
+#'   del paquete Matrix u objeto `ctmc` de markovchain. Para objetos se respeta
+#'   `byrow` y se usa el orden de `states` para alpha, rewards y los resultados.
+#'   Los conteos se devuelven con origen por fila y destino por columna.
 #' @param t Horizonte finito no negativo.
 #' @param alpha Distribución inicial en el orden de la matriz.
 #' @param states Conjunto no vacío de posiciones de R (desde 1) o nombres de

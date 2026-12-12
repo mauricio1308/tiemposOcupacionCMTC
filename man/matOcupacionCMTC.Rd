@@ -2,20 +2,41 @@
 % Please edit documentation in R/tiemposCMTC.R
 \name{matOcupacionCMTC}
 \alias{matOcupacionCMTC}
-\title{Cargue la matriz generadora, el t a evaluar (debe coincidir con las tasas de la matriz Q) y el alpha o vector de probabilidad inicial.}
+\title{Tiempos esperados de ocupación de una CMTC finita}
 \usage{
-matOcupacionCMTC(matrizQ, t, alpha)
+matOcupacionCMTC(matrizQ, t, alpha, method = "auto")
 }
 \arguments{
-\item{matrizQ}{Matriz generadora de la CMTC}
+\item{matrizQ}{Matriz generadora por filas.}
 
-\item{t}{tiempo a evaluar (debe estar en las mismas unidades que están las tasas de la matriz generadora)}
+\item{t}{Horizonte finito no negativo, en las unidades de las tasas.}
 
-\item{alpha}{Vector de probabilidad inicial}
+\item{alpha}{Distribución inicial en el orden de los estados.}
+
+\item{method}{Método de cálculo. Por defecto se selecciona automáticamente.}
 }
 \value{
-El número de transiciones aproximadas que transcurren en el intervalo de tiempo dado por parámetro y la matriz de ocupación (M^t)
+Matriz fila de tiempos por estado, en el orden de matrizQ.
 }
 \description{
-Esta función permite calcular la aproximación de la matriz de ocupación dada una matriz generadora (matrizQ), un tiempo a evaluar (t) y el vector de probabilidad inicial (alpha)
+Tiempos esperados de ocupación de una CMTC finita
+}
+\details{
+\code{embedded_original} reproduce la versión histórica para horizontes positivos,
+incluidos el mensaje de conteo y el error del ciclo para uno o dos saltos.
+\code{embedded_corrected} prorratea la última permanencia media para sumar t.
+Ambos son aproximaciones por número de saltos y requieren tasas de salida
+positivas. El ajuste no elimina el sesgo del horizonte aleatorio.
+
+\code{uniformization} calcula la integral por una serie de Poisson escalada.
+\code{van_loan} extrae la integral de una exponencial de orden 2n.
+\code{auto} usa Van Loan hasta 8 estados si el producto de la tasa máxima por t
+está entre 100 y 10000. En los otros casos usa uniformización.
+Con horizonte cero siempre devuelve ceros. El método histórico admite
+hasta un millón como producto de la tasa máxima por t.
+}
+\examples{
+Q <- matrix(c(-1, 1, 1, -1), 2)
+matOcupacionCMTC(Q, 3.2, c(1, 0))
+matOcupacionCMTC(Q, 3.2, c(1, 0), method = "embedded_corrected")
 }
